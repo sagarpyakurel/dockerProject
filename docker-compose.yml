@@ -1,0 +1,39 @@
+
+
+services:
+  backend:
+    build: ./backend
+    image: myapp_backend_image
+    container_name: B_app
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:pass123@db:5432/devopsdb
+
+  frontend:
+    build: ./frontend
+    image: myapp_frontend_image
+    container_name: F_app
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+  db:
+    image: postgres:15
+    container_name: DB_app
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass123
+      POSTGRES_DB: devopsdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+
+volumes:
+  pgdata:
+
+
+
+
