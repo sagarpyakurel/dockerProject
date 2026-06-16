@@ -21,5 +21,5 @@ def db_check():
 			result = conn.execute(text("select 1")).fetchall()
 			return {"db_status": "connected", "result": [list(row) for row in result]}
 	except Exception as e:
-			return {"db_status": "error", "details": str(e)}
+		return {"db_status": "error", "details": str(e)}
 
