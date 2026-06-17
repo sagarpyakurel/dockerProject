@@ -1,5 +1,5 @@
 
-
+from models import Base
 from fastapi import FastAPI
 from sqlalchemy import create_engine, text
 import os
@@ -23,3 +23,18 @@ def db_check():
 	except Exception as e:
 		return {"db_status": "error", "details": str(e)}
 
+
+@app.on_event("startup")
+def startup_event():
+    Base.metadata.create_all(bind=engine)
+
+
+@app.post("/add-user")
+def add_user(name: str):
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("INSERT INTO users (name) VALUES (:name)"), {"name": name})
+            conn.commit()
+        return {"status": "user added"}
+    except Exception as e:
+        return {"status": "error", "details": str(e)}
